@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nested Table Example</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        h1{
+            text-align: center;
+            color: darkblue;
+        }
+
+        table{
+            width: 70%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: darkblue;
+            color: white;
+        }
+       
+        .nested{
+            width: 100%;
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>I2IT College - Nested Table</h1>
+
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Subjects</th>
+        </tr>
+
+        <tr>
+            <td id="computer">Computer Engineering</td>
+
+            <td>
+                <!-- Nested Table -->
+                <table class="nested">
+                    <tr>
+                        <th>Subject Name</th>
+                    </tr>
+
+                    <tr>
+                        <td>Data Structures</td>
+                    </tr>
+
+                    <tr>
+                        <td>Operating System</td>
+                    </tr>
+
+                    <tr>
+                        <td>Computer Networks</td>
+                    </tr>
+
+                    <tr>
+                        <td>Java Programming</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Information Technology</td>
+            <td>DBMS</td>
+        </tr>
+
+        <tr>
+            <td>E&TC</td>
+            <td>Digital Electronics</td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

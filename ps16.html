@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Calculator</title>
+</head>
+<body>
+
+<h2>Area Calculator</h2>
+
+<label>Enter Shape (rectangle / triangle / circle):</label>
+<input type="text" id="shape"><br><br>
+
+<label>Enter value 1:</label>
+<input type="number" id="val1"><br><br>
+
+<label>Enter value 2 (leave empty for circle):</label>
+<input type="number" id="val2"><br><br>
+
+<button onclick="calculateArea()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+// Functions
+function rectangleArea(l, b) {
+    return l * b;
+}
+
+function triangleArea(b, h) {
+    return 0.5 * b * h;
+}
+
+function circleArea(r) {
+    return 3.14 * r * r;
+}
+
+// Main function using switch-case
+function calculateArea() {
+    let shape = document.getElementById("shape").value.toLowerCase();
+    let v1 = parseFloat(document.getElementById("val1").value);
+    let v2 = parseFloat(document.getElementById("val2").value);
+    let result;
+
+    switch(shape) {
+        case "rectangle":
+            result = rectangleArea(v1, v2);
+            break;
+
+        case "triangle":
+            result = triangleArea(v1, v2);
+            break;
+
+        case "circle":
+            result = circleArea(v1);
+            break;
+
+        default:
+            result = "Invalid shape!";
+    }
+
+    document.getElementById("result").innerHTML = "Area: " + result;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 320px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <div id="nameError" class="error"></div>
+
+        <input type="email" id="email" placeholder="Enter Email">
+        <div id="emailError" class="error"></div>
+
+        <input type="password" id="password" placeholder="Enter Password">
+        <div id="passwordError" class="error"></div>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+        <div id="confirmError" class="error"></div>
+
+        <input type="text" id="phone" placeholder="Enter Phone Number">
+        <div id="phoneError" class="error"></div>
+
+        <button type="submit">Register</button>
+
+        <div id="successMsg" class="success"></div>
+
+    </form>
+</div>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirmPassword = document.getElementById("confirmPassword").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    let valid = true;
+
+    // Clear errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("confirmError").innerHTML = "";
+    document.getElementById("phoneError").innerHTML = "";
+    document.getElementById("successMsg").innerHTML = "";
+
+    // Name
+    let namePattern = /^[A-Za-z ]{2,}$/;
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    } else if (!name.match(namePattern)) {
+        document.getElementById("nameError").innerHTML = "Enter valid name";
+        valid = false;
+    }
+
+    // Email
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Invalid email";
+        valid = false;
+    }
+
+    // Password
+    if (password === "") {
+        document.getElementById("passwordError").innerHTML = "Password required";
+        valid = false;
+    } else if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Min 6 characters";
+        valid = false;
+    }
+
+    // Confirm Password
+    if (confirmPassword === "") {
+        document.getElementById("confirmError").innerHTML = "Confirm your password";
+        valid = false;
+    } else if (password !== confirmPassword) {
+        document.getElementById("confirmError").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    // Phone Number (10 digits)
+    let phonePattern = /^[0-9]{10}$/;
+    if (phone === "") {
+        document.getElementById("phoneError").innerHTML = "Phone required";
+        valid = false;
+    } else if (!phone.match(phonePattern)) {
+        document.getElementById("phoneError").innerHTML = "Enter 10-digit number";
+        valid = false;
+    }
+
+    // Success
+    if (valid) {
+        document.getElementById("successMsg").innerHTML = "Registration Successful!";
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Restaurant Website</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background-color: blanchedalmond;
+}
+
+header {
+    background-color: #8b0000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+nav {
+    background-color: #ff6347;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #8b0000;
+}
+
+.hero {
+    background-image: url('c:/aditi/images/hero.jpeg');
+    height: 250px;
+    background-size: cover;
+    color: orangered;
+    text-align: center;
+    line-height: 250px;
+    font-size: 24px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.item img {
+    width: 100%;
+    height: 150px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+}
+
+.gallery img {
+    width: 30%;
+    margin: 5px;
+}
+
+footer {
+    background-color: #8b0000;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Delicious Bites</h1>
+<p>Welcome to our Restaurant</p>
+</header>
+
+<nav>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+Welcome to Delicious Bites
+</div>
+
+<div class="container" id="menu">
+<h2>Menu</h2>
+
+<div class="menu">
+
+<div class="item">
+<img src="c:/aditi/images/img1.jpeg">
+<h3>Pizza</h3>
+<p class="price">₹250</p>
+</div>
+
+<div class="item">
+<img src="c:/aditi/images/img2.jpeg">
+<h3>Burger</h3>
+<p class="price">₹150</p>
+</div>
+
+<div class="item">
+<img src="c:/aditi/images/img3.jpeg">
+<h3>Pasta</h3>
+<p class="price">₹200</p>
+</div>
+
+<div class="item">
+<img src="c:/aditi/images/img4.jpeg">
+<h3>Salad</h3>
+<p class="price">₹120</p>
+</div>
+
+</div>
+</div>
+
+<div class="container" id="gallery">
+<h2>Gallery</h2>
+<div class="gallery">
+<img src="c:/aditi/images/img1.jpeg">
+<img src="c:/aditi/images/img2.jpeg">
+<img src="c:/aditi/images/img3.jpeg">
+</div>
+</div>
+
+<div class="container" id="contact">
+<h2>Contact</h2>
+<p>Pune, India</p>
+<p>Phone: 9876543210</p>
+</div>
+
+<footer>
+<p>© 2026 Restaurant</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+<style>
+    body{
+        font-family:Arial;
+        background-color: linen;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        align-items: center;
+    }
+    .card{
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 300px;
+    }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+</style>
+<body>
+<div class="card">
+
+<h2>Simple Calculator</h2>
+
+<!-- Inputs -->
+Enter first number: <input type="number" id="num1"><br><br>
+Enter second number: <input type="number" id="num2"><br><br>
+
+<!-- Buttons for operations -->
+<button onclick="calculate('+')">Add (+)</button>
+<button onclick="calculate('-')">Subtract (-)</button>
+<button onclick="calculate('*')">Multiply (*)</button>
+<button onclick="calculate('/')">Divide (/)</button>
+
+<!-- Result -->
+<h3 id="result"></h3>
+</div>
+<script>
+function calculate(op) {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let res;
+
+    switch(op) {
+        case '+':
+            res = add(n1, n2);
+            break;
+
+        case '-':
+            res = subtract(n1, n2);
+            break;
+
+        case '*':
+            res = multiply(n1, n2);
+            break;
+
+        case '/':
+            if(n2 == 0) {
+                res = "Cannot divide by zero";
+            } else {
+                res = divide(n1, n2);
+            }
+            break;
+
+        default:
+            res = "Invalid operation";
+    }
+
+    document.getElementById("result").innerHTML = "Result: " + res;
+}
+
+// Functions
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    return a / b;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+body {
+    font-family: Arial;
+    margin: 30px;
+    color:rebeccapurple;
+    background-color:aliceblue;
+    padding: 10px;
+}
+
+input {
+    padding: 5px;
+    width: 200px;
+}
+
+h2 {
+    color: blue;
+}
